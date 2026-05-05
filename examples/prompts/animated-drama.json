@@ -1,0 +1,9 @@
+{
+  "model": "seedance-2.0",
+  "scene": "short_drama",
+  "prompt": "A stylized animated drama scene. A young mage stands at the edge of a floating city at sunset, wind moving their cloak, emotional close-up, cinematic camera move.",
+  "duration": 5,
+  "resolution": "720P",
+  "aspect_ratio": "9:16",
+  "watermark": true
+}

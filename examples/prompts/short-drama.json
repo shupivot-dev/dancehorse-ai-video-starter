@@ -1,0 +1,8 @@
+{
+  "scene": "short_drama",
+  "recommended_model": "seedance-2.0",
+  "prompt": "A vertical short drama shot. A young founder stands in a rainy alley, holding a cracked phone, cinematic lighting, emotional close-up, slow camera push-in.",
+  "duration": 5,
+  "resolution": "720P",
+  "aspect_ratio": "9:16"
+}

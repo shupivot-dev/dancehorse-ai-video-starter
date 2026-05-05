@@ -1,0 +1,191 @@
+openapi: 3.0.3
+info:
+  title: DanceHorse Video API
+  version: 0.1.0
+  description: Minimal public OpenAPI contract for DanceHorse AI video generation starters.
+servers:
+  - url: https://api.dancehorse.ai
+    description: Production
+  - url: https://api-sandbox.dancehorse.ai
+    description: Sandbox
+security:
+  - bearerAuth: []
+paths:
+  /v1/models:
+    get:
+      summary: List available video models
+      operationId: listModels
+      responses:
+        "200":
+          description: Available model list.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Model"
+  /v1/videos/generations:
+    post:
+      summary: Create a video generation task
+      operationId: createVideoGeneration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateVideoRequest"
+            examples:
+              seedanceShortDrama:
+                summary: Seedance short drama starter
+                value:
+                  model: seedance-2.0
+                  scene: short_drama
+                  prompt: A vertical short drama shot. A young founder stands in a rainy alley, holding a cracked phone, cinematic lighting.
+                  duration: 5
+                  resolution: 720P
+                  aspect_ratio: "9:16"
+                  watermark: true
+              happyHorseCommerce:
+                summary: HappyHorse commerce batch sample
+                value:
+                  model: happyhorse
+                  scene: ecommerce
+                  prompt: A clean product showcase for a black wireless earbud case on a wooden desk, soft studio light, slow push-in.
+                  duration: 5
+                  resolution: 1080P
+                  aspect_ratio: "9:16"
+                  watermark: true
+      responses:
+        "200":
+          description: Generation task accepted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VideoGeneration"
+  /v1/videos/generations/{id}:
+    get:
+      summary: Get a video generation task
+      operationId: getVideoGeneration
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Generation task status.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VideoGeneration"
+  /v1/videos/generations/{id}/cancel:
+    post:
+      summary: Cancel a video generation task
+      operationId: cancelVideoGeneration
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Cancellation accepted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VideoGeneration"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: DanceHorse API key
+  schemas:
+    Model:
+      type: object
+      properties:
+        id:
+          type: string
+          example: seedance-2.0
+        object:
+          type: string
+          example: model
+        capabilities:
+          type: array
+          items:
+            type: string
+          example: [text-to-video, image-to-video, short_drama, ecommerce]
+    CreateVideoRequest:
+      type: object
+      required:
+        - model
+        - prompt
+      properties:
+        model:
+          type: string
+          enum: [auto, seedance-2.0, happyhorse]
+        scene:
+          type: string
+          enum: [short_drama, ecommerce, general]
+        prompt:
+          type: string
+        image_url:
+          type: string
+          format: uri
+        duration:
+          type: integer
+          minimum: 3
+          maximum: 15
+          default: 5
+        resolution:
+          type: string
+          enum: [720P, 1080P]
+          default: 720P
+        aspect_ratio:
+          type: string
+          enum: ["9:16", "16:9", "1:1"]
+          default: "9:16"
+        seed:
+          type: integer
+        watermark:
+          type: boolean
+          default: true
+    VideoGeneration:
+      type: object
+      properties:
+        id:
+          type: string
+          example: video_01hxyz
+        object:
+          type: string
+          example: video.generation
+        status:
+          type: string
+          enum: [queued, running, succeeded, failed, canceled]
+        model:
+          type: string
+        provider_model:
+          type: string
+        scene:
+          type: string
+        credits_estimated:
+          type: number
+        credits_charged:
+          type: number
+        video_url:
+          type: string
+          format: uri
+        thumbnail_url:
+          type: string
+          format: uri
+        created_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
