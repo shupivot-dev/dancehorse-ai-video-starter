@@ -1,0 +1,46 @@
+{
+  "id": "infinite-canvas-workflow",
+  "name": "Infinite Canvas Workflow",
+  "stage": "current_build_scope",
+  "description": "Starter scene pack for canvas-style prompt blocks, storyboard modules, and commerce video tests.",
+  "default_model": "auto",
+  "default_scene": "ecommerce",
+  "default_resolution": "720P",
+  "default_aspect_ratio": "9:16",
+  "recommended_events": [
+    "recommendation_viewed",
+    "model_selected",
+    "video_job_submitted",
+    "usage_log_created"
+  ],
+  "prompt_blocks": [
+    {
+      "id": "product_push_in",
+      "label": "Product push-in",
+      "prompt": "A clean product showcase for a black wireless earbud case on a wooden desk, soft studio light, slow push-in, premium consumer electronics ad."
+    },
+    {
+      "id": "storyboard_establishing",
+      "label": "Storyboard establishing shot",
+      "prompt": "A wide establishing shot of a compact creative studio at night, monitor glow, storyboard notes on the wall, slow cinematic pan."
+    },
+    {
+      "id": "commerce_lifestyle",
+      "label": "Commerce lifestyle moment",
+      "prompt": "A lifestyle product video. A hand places a reusable water bottle into a gym bag, morning light, clean commercial camera movement."
+    }
+  ],
+  "canvas_modules": [
+    "concept",
+    "prompt",
+    "reference_asset",
+    "model_choice",
+    "generation_result",
+    "usage_feedback"
+  ],
+  "compliance_notes": [
+    "Separate user-supplied assets from stock or licensed assets.",
+    "Keep prompt and model records for promoted production runs.",
+    "Do not treat generated output as rights clearance."
+  ]
+}

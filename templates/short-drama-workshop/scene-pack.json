@@ -1,0 +1,40 @@
+{
+  "id": "short-drama-workshop",
+  "name": "Short Drama Workshop",
+  "stage": "current_build_scope",
+  "description": "Starter scene pack for vertical short drama, AI drama, and animated drama API tests.",
+  "default_model": "seedance-2.0",
+  "default_scene": "short_drama",
+  "default_resolution": "720P",
+  "default_aspect_ratio": "9:16",
+  "recommended_events": [
+    "try_api_opened",
+    "model_selected",
+    "video_job_submitted",
+    "video_job_completed",
+    "usage_feedback_submitted"
+  ],
+  "prompt_blocks": [
+    {
+      "id": "emotional_closeup",
+      "label": "Emotional close-up",
+      "prompt": "A vertical short drama shot. A young founder stands in a rainy alley, holding a cracked phone, cinematic lighting, emotional close-up, slow push-in."
+    },
+    {
+      "id": "argument_reversal",
+      "label": "Argument reversal",
+      "prompt": "A tense vertical drama scene. Two characters stand across a narrow office table; one reveals a hidden contract, the other freezes, dramatic light shift."
+    },
+    {
+      "id": "animated_cliffhanger",
+      "label": "Animated cliffhanger",
+      "prompt": "A stylized animated drama scene. A young mage stands at the edge of a floating city at sunset, wind moving their cloak, cinematic camera move."
+    }
+  ],
+  "compliance_notes": [
+    "Record input asset sources before generation.",
+    "Avoid prompts that imitate identifiable real people.",
+    "Record retry count and accepted output for accepted-cost analysis.",
+    "Add AI-generated labels where required by platform or local rules."
+  ]
+}

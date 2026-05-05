@@ -24,10 +24,11 @@ DanceHorse AI Video Starter provides:
 - A minimal OpenAPI contract for DanceHorse video generation.
 - Apifox-first API debugging instructions.
 - Example curl requests for the first successful video call.
-- Two open-source adaptations of mature workflow patterns:
+- Two open-source Skills / Scene Packs adapted from mature workflow patterns:
   - Short Drama Workshop
   - Infinite Canvas Workflow
 - Prompt examples for short drama, animated drama, and commerce video tasks.
+- A dependency-free client event logger for hosted attribution.
 - A lightweight AI video production compliance checklist.
 
 See [docs/open-source-strategy.md](docs/open-source-strategy.md) for the current
@@ -105,9 +106,10 @@ Before scaling any generated video workflow, review:
 
 - [docs/open-source-strategy.md](docs/open-source-strategy.md)
 - [docs/open-source-boundary.md](docs/open-source-boundary.md)
+- [docs/analytics-events.md](docs/analytics-events.md)
 - [docs/compliance-checklist.md](docs/compliance-checklist.md)
 
-## Templates
+## Skills / Scene Packs
 
 ### Short Drama Workshop
 
@@ -115,6 +117,8 @@ Use this when you want to build a short drama, AI drama, or animated drama
 workflow around scene prompts, aspect ratios, model selection, and retry logs.
 
 See [templates/short-drama-workshop](templates/short-drama-workshop).
+Agent-facing instructions live at
+[skills/short-drama-workshop/SKILL.md](skills/short-drama-workshop/SKILL.md).
 
 ### Infinite Canvas Workflow
 
@@ -122,6 +126,37 @@ Use this when you want to build a canvas-style creative workflow for video
 concepts, product visuals, storyboard blocks, and reusable prompt modules.
 
 See [templates/infinite-canvas-workflow](templates/infinite-canvas-workflow).
+Agent-facing instructions live at
+[skills/infinite-canvas-workflow/SKILL.md](skills/infinite-canvas-workflow/SKILL.md).
+
+## Usage Events
+
+The hosted product records recommendation, API trial, generation, recharge, and
+usage feedback events. The open-source repo includes the public client-side
+event contract only; Kafka, ClickHouse, billing, and provider routing remain
+hosted.
+
+Start with:
+
+- [docs/analytics-events.md](docs/analytics-events.md)
+- [packages/client-events](packages/client-events)
+- [examples/events/client-events.jsonl](examples/events/client-events.jsonl)
+
+Minimal JavaScript usage:
+
+```js
+import { createClientEvent, emitClientEvent } from "./packages/client-events/src/index.js";
+
+await emitClientEvent(
+  createClientEvent({
+    event_name: "video_job_submitted",
+    actor_id: "dev_team_demo",
+    scene_pack: "short-drama-workshop",
+    model: "seedance-2.0",
+    source: "github-starter"
+  })
+);
+```
 
 ## Hosted Version
 

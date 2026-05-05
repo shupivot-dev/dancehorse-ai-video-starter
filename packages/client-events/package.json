@@ -1,0 +1,15 @@
+{
+  "name": "@dancehorse/client-events",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free client event helpers for DanceHorse starter attribution.",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "check": "node --check src/index.js"
+  },
+  "license": "MIT"
+}
